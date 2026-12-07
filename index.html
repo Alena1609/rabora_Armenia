@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b5e20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Работа">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Работа тренером — Ереван</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Сегодня</h1>
+  <div class="hr">
+    <span id="upd"></span>
+    <button id="refresh" aria-label="Обновить">⟳</button>
+    <button id="gear" aria-label="Настройки">⚙</button>
+  </div>
+</header>
+<main id="view"></main>
+<nav>
+  <button data-tab="today">Сегодня<b id="badge" hidden></b></button>
+  <button data-tab="clubs">Клубы</button>
+  <button data-tab="route">Маршрут</button>
+</nav>
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Настройки</h2>
+    <label>Ссылка на таблицу (CSV)
+      <input id="csvUrl" type="url" inputmode="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+    </label>
+    <p class="hint">Таблица: Файл → Поделиться → Опубликовать в интернете → лист «Клубы Еревана» → формат CSV → Опубликовать. Скопируй ссылку сюда.</p>
+    <p class="hint" id="lastInfo"></p>
+    <div class="row">
+      <button value="save" id="saveCfg">Сохранить</button>
+      <button value="cancel" class="ghost">Закрыть</button>
+    </div>
+  </form>
+</dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

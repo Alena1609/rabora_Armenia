@@ -1,0 +1,59 @@
+:root{
+  --bg:#f6f7f4;--card:#fff;--ink:#1f2a1f;--mute:#6b776b;--line:#e1e5dc;--brand:#1b5e20;
+  --s-notsent:#fff3e0;--s-sent:#bbdefb;--s-retry:#fff9c4;--s-novac:#eeeeee;
+  --s-invited:#e1bee7;--s-done:#b2dfdb;--s-hired:#c8e6c9;--s-refused:#ffcdd2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:var(--brand);color:#fff}
+header h1{margin:0;font-size:20px}
+.hr{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.95}
+.hr button{background:transparent;border:0;color:#fff;font-size:22px;padding:4px 8px}
+main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;position:relative;border:0;background:transparent;padding:14px 4px;font-size:15px;color:var(--mute)}
+nav button.on{color:var(--brand);font-weight:700;box-shadow:inset 0 3px 0 var(--brand)}
+nav b{display:inline-block;margin-left:6px;min-width:20px;padding:1px 6px;border-radius:10px;background:#c62828;color:#fff;font-size:12px}
+h2{font-size:15px;margin:18px 2px 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border-radius:12px;padding:12px 12px 10px;margin:0 0 10px;border:1px solid var(--line);
+  border-left:8px solid var(--stripe,#ccc)}
+.card.s0{--stripe:#ffb74d}.card.s1{--stripe:#64b5f6}.card.s2{--stripe:#fdd835}.card.s3{--stripe:#bdbdbd}
+.card.s4{--stripe:#ba68c8}.card.s5{--stripe:#4db6ac}.card.s6{--stripe:#66bb6a}.card.s7{--stripe:#e57373}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.name{font-weight:700;font-size:17px}
+.sub{color:var(--mute);font-size:14px;margin-top:2px}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;white-space:nowrap;color:#333}
+.pill.s0{background:var(--s-notsent)}.pill.s1{background:var(--s-sent)}.pill.s2{background:var(--s-retry)}
+.pill.s3{background:var(--s-novac)}.pill.s4{background:var(--s-invited)}.pill.s5{background:var(--s-done)}
+.pill.s6{background:var(--s-hired)}.pill.s7{background:var(--s-refused)}
+.prio-high{color:#b71c1c;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-block;padding:8px 12px;border-radius:9px;background:#eef3ea;color:var(--brand);text-decoration:none;
+  font-size:14px;border:0;font-weight:600}
+.btn.solid{background:var(--brand);color:#fff}
+.more{display:none;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
+.more div{margin:3px 0}.more b{color:var(--mute);font-weight:600}
+.card.open .more{display:block}
+.when{font-weight:700;color:var(--brand)}
+.warn{color:#b71c1c;font-weight:600}.ok{color:#2e7d32}
+.hop{margin:-4px 0 10px 12px;padding:6px 10px;border-left:3px dotted #9aa89a;font-size:14px;color:var(--mute)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.filters input{grid-column:1/3}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit}
+.empty{padding:22px 14px;text-align:center;color:var(--mute)}
+.setup{background:#fff;border:1px dashed var(--brand);border-radius:12px;padding:14px}
+.setup ol{padding-left:20px;margin:8px 0}
+.cluster{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.cluster span{color:var(--mute);font-size:13px}
+dialog{border:0;border-radius:14px;padding:16px;width:min(92vw,520px)}
+dialog::backdrop{background:#0006}
+dialog label{display:block;font-weight:600;margin:8px 0}
+dialog .hint{font-size:13px;color:var(--mute);margin:8px 0}
+dialog .row{display:flex;gap:8px;margin-top:10px}
+dialog .row button{flex:1;padding:12px;border-radius:9px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:700}
+dialog .row .ghost{background:#eef3ea;color:var(--brand)}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.counts .pill{font-size:13px;padding:4px 10px}
